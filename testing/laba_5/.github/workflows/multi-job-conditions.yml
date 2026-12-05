@@ -1,0 +1,26 @@
+name: Multi-Job with Conditions
+
+on:
+  workflow_dispatch:
+    inputs:
+      executor:
+        description: 'Хто запускає завдання'
+        required: true
+        default: 'Admin'
+
+jobs:
+  job_one:
+    name: Run First Job
+    runs-on: ubuntu-latest
+    steps:
+      - name: First Step
+        run: echo "Перше завдання успішно виконано!"
+
+  job_two:
+    name: Run Second Job Conditional
+    runs-on: ubuntu-latest
+    needs: job_one
+    if: github.event.inputs.executor != 'Executer'
+    steps:
+      - name: Second Step
+        run: echo "Друге завдання виконано для користувача ${{ github.event.inputs.executor }}"
