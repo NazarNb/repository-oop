@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       username:
-        description: 'Введіть імʼя користувача'
+        description: 'Input username'
         required: true
         default: 'Student'
   schedule:
@@ -15,4 +15,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Print Greeting
-        run: echo "Hello, ${{ github.event.inputs.username || 'User' }}!"
+        run: echo "Hello, World!"
