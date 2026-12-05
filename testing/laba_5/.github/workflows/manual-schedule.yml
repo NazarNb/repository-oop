@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       username:
-        description: 'Input username'
+        description: 'Введіть імʼя користувача'
         required: true
         default: 'Student'
   schedule:
